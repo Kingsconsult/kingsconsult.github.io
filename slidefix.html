@@ -106,13 +106,13 @@
     <header>
         <h1>Privacy Policy</h1>
         <div class="app-name">SlideFix: Photo Puzzle</div>
-        <div class="effective-date">Effective Date: October 11, 2026</div>
+        <div class="effective-date">Effective Date: November 28, 2026</div>
     </header>
 
     <p>This Privacy Policy describes how SlideFix: Photo Puzzle ("we", "us", "the App") collects, uses, and protects your information. By using the App, you agree to the practices described in this policy.</p>
 
     <div class="highlight">
-        <strong>Summary:</strong> SlideFix is a puzzle game that stores almost all data locally on your device. We do not require account creation, do not use behavioral analytics, and do not sell your data. The App shows ads from Google AdMob; Google and its ad partners collect some device data to show and measure ads (see section 4).
+        <strong>Summary:</strong> SlideFix is a puzzle game that stores almost all data locally on your device. We do not require account creation, do not use behavioral analytics, and do not sell your data. If you create a Photo Challenge, the photo you chose is uploaded so your friend can play it, and it is deleted after 30 days (see section 3). The App shows ads from Google AdMob; Google and its ad partners collect some device data to show and measure ads (see section 4).
     </div>
 
     <h2>1. Information We Collect</h2>
@@ -121,17 +121,19 @@
     <ul>
         <li><strong>Player Name:</strong> A display name you choose (default: "Player"). This is shown publicly on the leaderboard.</li>
         <li><strong>Avatar Selection:</strong> An avatar you pick from a set of preset options. This is shown publicly on the leaderboard.</li>
-        <li><strong>Custom Puzzle Images:</strong> Photos you take or select from your gallery to create custom puzzles. These are processed and stored locally on your device only and are <strong>never uploaded</strong> to any server.</li>
+        <li><strong>Custom Puzzle Images:</strong> Photos you take, select from your gallery, or share into the App from another app to create custom puzzles. These are processed and stored locally on your device and are <strong>not uploaded</strong>, unless you tap <strong>Challenge a friend</strong> for that photo (see Photo Challenges below).</li>
+        <li><strong>Photo Challenges (optional):</strong> When you tap <strong>Challenge a friend</strong> after solving your own photo, the App uploads a resized copy of that photo (at most 1080 pixels, JPEG) together with your player name, your solve time and move count, and the puzzle settings. People who open your challenge link upload their player name, time and move count for that challenge. Only share photos you have the right to share.</li>
     </ul>
 
     <h3>B. Information Collected Automatically</h3>
     <ul>
         <li><strong>Device Identifier:</strong> A random unique ID (UUID) is generated on first launch for leaderboard identification. This is not linked to your real identity or device hardware.</li>
+        <li><strong>Anonymous Account ID:</strong> From version 2.1 the App signs in to Firebase Authentication anonymously (no email, phone or password). This creates a random account ID used to protect online data, for example so that only you can delete your photo challenges. It is not linked to your real identity.</li>
         <li><strong>Game Progress:</strong> Scores, stars earned, completion times, puzzles solved, coins, and achievements — all stored locally on your device.</li>
         <li><strong>App Settings:</strong> Your preferences for sound, music, haptic feedback, and grid lines — stored locally.</li>
         <li><strong>Advertising Data (Google AdMob):</strong> To show ads, Google AdMob collects your device's advertising ID and app set ID, your IP address (from which an approximate location is derived), device and app information, and ad-interaction data. See section 4.</li>
         <li><strong>Ad Consent Choice:</strong> Stored on your device by Google's consent SDK.</li>
-        <li><strong>Crash Data:</strong> If the App crashes, diagnostic information (device model, OS version, stack trace) is sent to Firebase Crashlytics to help us fix bugs.</li>
+        <li><strong>Crash Data:</strong> If the App crashes, diagnostic information (device model, OS version, stack trace, and a short log of recent in-app actions such as "challenge created") is sent to Firebase Crashlytics to help us fix bugs.</li>
     </ul>
 
     <h3>C. Information We Do NOT Collect</h3>
@@ -151,6 +153,8 @@
         <tr><td>Device Identifier (UUID)</td><td>Uniquely identify your leaderboard entry</td></tr>
         <tr><td>Crash Logs</td><td>Diagnose and fix app errors</td></tr>
         <tr><td>Custom Images</td><td>Create custom puzzles (local only)</td></tr>
+        <tr><td>Photo Challenge photo, name, time &amp; moves</td><td>Let the friends you send the link to play the same puzzle and compare times (only when you create or play a challenge)</td></tr>
+        <tr><td>Anonymous Account ID</td><td>Secure online data so that only its owner can change or delete it</td></tr>
         <tr><td>Advertising ID, IP address, device &amp; ad-interaction data</td><td>Show, measure and (with consent where required) personalize ads; prevent ad fraud. Collected by Google AdMob.</td></tr>
     </table>
     </div>
@@ -169,6 +173,14 @@
     <h3>Cloud Storage</h3>
     <p>Leaderboard data (player name, avatar, score, puzzles completed, stars earned) is stored in Google Firebase Firestore. This data is visible to other players on the leaderboard.</p>
 
+    <h3>Photo Challenges</h3>
+    <ul>
+        <li>A challenge photo is stored in Google Firebase Cloud Storage and the challenge details (your player name, time, moves, puzzle settings) in Firebase Firestore.</li>
+        <li>Challenges are <strong>unlisted</strong>: there is no public feed or search. Anyone who has the link (which contains a random, hard-to-guess code) can open the challenge and see the photo, so only send it to people you want to see it.</li>
+        <li>Challenge photos and details are <strong>kept for 30 days</strong> and then deleted automatically.</li>
+        <li>Every challenge has a <strong>Report</strong> button. Reports are reviewed by us, and challenges that break the rules (for example photos the sender had no right to share, or offensive content) are deleted.</li>
+    </ul>
+
     <h3>Security Measures</h3>
     <ul>
         <li>All network communication uses HTTPS encryption (cleartext traffic is disabled).</li>
@@ -184,7 +196,19 @@
         <tr>
             <td>Firebase Firestore</td>
             <td>Google</td>
-            <td>Leaderboard data storage</td>
+            <td>Leaderboard data storage; photo challenge details and reports</td>
+            <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy</a></td>
+        </tr>
+        <tr>
+            <td>Firebase Authentication (anonymous)</td>
+            <td>Google</td>
+            <td>Anonymous account ID that secures online data</td>
+            <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy</a></td>
+        </tr>
+        <tr>
+            <td>Firebase Cloud Storage</td>
+            <td>Google</td>
+            <td>Photo challenge photos (kept 30 days)</td>
             <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy</a></td>
         </tr>
         <tr>
@@ -202,7 +226,7 @@
         <tr>
             <td>Cloudinary</td>
             <td>Cloudinary Ltd.</td>
-            <td>Hosting &amp; serving built-in puzzle images provided by the developer. User-created images are never uploaded.</td>
+            <td>Hosting &amp; serving built-in puzzle images provided by the developer. User-created images are never uploaded to Cloudinary.</td>
             <td><a href="https://cloudinary.com/privacy" target="_blank" rel="noopener">Cloudinary Privacy</a></td>
         </tr>
     </table>
@@ -225,7 +249,7 @@
         <tr><th>Permission</th><th>Reason</th><th>Required?</th></tr>
         <tr><td>Internet</td><td>Load puzzle images, submit leaderboard scores, send crash reports, load ads</td><td>Yes</td></tr>
         <tr><td>Advertising ID (added by the Google Mobile Ads SDK)</td><td>Show and measure ads (see section 4)</td><td>Yes</td></tr>
-        <tr><td>Camera</td><td>Take photos for custom puzzles. Photos are processed locally on your device and are not uploaded to our servers.</td><td>Optional — only needed for custom puzzles</td>
+        <tr><td>Camera</td><td>Take photos for custom puzzles. Photos are processed locally on your device and are not uploaded, unless you create a Photo Challenge with one.</td><td>Optional — only needed for custom puzzles</td>
         </tr>
         <tr><td>Read Media Images</td><td>Select photos from gallery for custom puzzles</td><td>Optional — only needed for custom puzzles</td></tr>
         <tr><td>Vibrate</td><td>Haptic feedback during gameplay (can be disabled in Settings)</td><td>Yes</td></tr>
@@ -238,7 +262,8 @@
     <p>We process data only for legitimate purposes necessary to operate the App and improve stability.</p>
     <ul>
         <li><strong>Leaderboard:</strong> Your chosen player name, avatar, and game scores are visible to all users on the public leaderboard.</li>
-        <li><strong>Firebase/Google:</strong> Leaderboard data and crash diagnostics are processed by Google's Firebase service.</li>
+        <li><strong>Photo Challenges:</strong> The photo, your player name and your time are visible to everyone who opens the challenge link you share; their names and times are visible to you.</li>
+        <li><strong>Firebase/Google:</strong> Leaderboard data, photo challenges and crash diagnostics are processed by Google's Firebase service.</li>
         <li><strong>Google AdMob:</strong> Advertising data is collected directly by Google and its ad partners to serve ads (section 4).</li>
     </ul>
 
@@ -246,6 +271,7 @@
     <ul>
         <li><strong>Local data:</strong> Retained on your device until you uninstall the App or clear its data.</li>
         <li><strong>Leaderboard data:</strong> Retained in Firebase Firestore indefinitely. You may request deletion by contacting us.</li>
+        <li><strong>Photo challenges:</strong> Photos, challenge details and results are deleted automatically 30 days after the challenge was created (reported challenges may be deleted sooner).</li>
         <li><strong>Crash reports:</strong> Retained according to Firebase Crashlytics' default retention policy (90 days).</li>
         <li><strong>Advertising data:</strong> Retained by Google under its own retention policies.</li>
     </ul>
@@ -257,6 +283,7 @@
         <li>Clearing the App's data in your device Settings</li>
     </ul>
     <p>To request deletion of your leaderboard data from our servers, please contact us at the email address below.</p>
+    <p>Photo challenges delete themselves after 30 days. To have a challenge removed sooner, use its <strong>Report</strong> button or email us the challenge link.</p>
 
     <h2>9. Children's Privacy</h2>
     <p>The App is designed as a general-audience puzzle game. We do not knowingly collect personal information from children under the age of 13. The only user-provided data is a display name and avatar choice. If you are a parent or guardian and believe your child has provided personal information, please contact us so we can take appropriate action.</p>
@@ -271,7 +298,7 @@
     <h2>Our Other Games</h2>
     <p>Each of our other games has its own privacy policy:</p>
     <ul>
-        <li><a href="balljam.html">Balljam: Conveyor Ball Sort</a></li>
+        <li><a href="gumbolo.html">Gumbolo: Conveyor Ball Sort</a></li>
     </ul>
 
     <footer>

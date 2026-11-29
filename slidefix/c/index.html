@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlideFix Challenge</title>
+    <meta name="description" content="You've been challenged on SlideFix: Photo Puzzle. Solve the same photo puzzle faster than your friend.">
+    <meta name="robots" content="noindex">
+    <meta property="og:title" content="You've been challenged on SlideFix!">
+    <meta property="og:description" content="Solve the same photo puzzle faster than your friend.">
+    <style>
+        :root {
+            --bg-top: #0D47A1;
+            --bg-bottom: #1A1A2E;
+            --card: rgba(255, 255, 255, 0.08);
+            --card-border: rgba(41, 182, 246, 0.55);
+            --text: #FFFFFF;
+            --muted: #B3E5FC;
+            --gold: #FFB300;
+            --gold-dark: #3E2723;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+            color: var(--text);
+            background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card);
+            border: 2px solid var(--card-border);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+        .icon { font-size: 56px; line-height: 1; margin-bottom: 12px; }
+        h1 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 12px; }
+        p { color: var(--muted); line-height: 1.6; margin-bottom: 24px; }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            margin-bottom: 12px;
+        }
+        .btn-play { background: var(--gold); color: var(--gold-dark); }
+        .btn-open { background: transparent; color: var(--text); border: 2px solid var(--card-border); }
+        .small { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+        .small a { color: var(--muted); }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="icon" aria-hidden="true">🧩</div>
+        <h1>You've been challenged on SlideFix!</h1>
+        <p id="lead">A friend turned a photo into a sliding puzzle and wants to see if you can solve it faster. Get SlideFix, then tap the link again to play the same puzzle.</p>
+        <a id="play" class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.kings.slidefix">Get SlideFix on Google Play</a>
+        <a id="open" class="btn btn-open hidden" href="#">I already have SlideFix</a>
+        <p id="invalid" class="small hidden">This challenge link looks incomplete. Ask your friend to send it again.</p>
+        <p class="small">Challenges are deleted after 30 days. <a href="../../slidefix.html">Privacy policy</a></p>
+    </main>
+    <script>
+        (function () {
+            var PKG = 'com.kings.slidefix';
+            var STORE = 'https://play.google.com/store/apps/details?id=' + PKG;
+            var params = new URLSearchParams(window.location.search);
+            var id = (params.get('id') || '').trim().toLowerCase();
+            var valid = /^[a-km-np-z2-9]{10}$/.test(id);
+            var play = document.getElementById('play');
+            if (!valid) {
+                document.getElementById('invalid').classList.remove('hidden');
+                return;
+            }
+            // Play Install Referrer (v2 reads it to open the challenge right after install).
+            var storeUrl = STORE + '&referrer=' + encodeURIComponent('challenge_' + id);
+            play.href = storeUrl;
+            // Android, app installed but the App Link was not auto-verified: open it explicitly.
+            if (/Android/i.test(navigator.userAgent)) {
+                var open = document.getElementById('open');
+                open.href = 'intent://kingsconsult.github.io/slidefix/c/?id=' + id +
+                    '#Intent;scheme=https;package=' + PKG +
+                    ';S.browser_fallback_url=' + encodeURIComponent(storeUrl) + ';end';
+                open.classList.remove('hidden');
+            }
+        })();
+    </script>
+</body>
+</html>
