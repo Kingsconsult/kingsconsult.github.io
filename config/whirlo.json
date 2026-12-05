@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "economy": {
+    "extraSlotPrice": 90,
+    "grabPrice": 60,
+    "magnetPrice": 120,
+    "reviveCoinPrice": 150,
+    "dailyChallengeCoins": 50,
+    "chestEveryLevels": 5,
+    "coinsWin1": 10,
+    "coinsWin2": 15,
+    "coinsWin3": 25,
+    "tagMultiplierHard": 1.5,
+    "tagMultiplierSuperHard": 2.0,
+    "tagMultiplierBoss": 3.0,
+    "zenCoins": 3,
+    "rushBonusCoins": 10
+  },
+  "ads": {
+    "enabled": true,
+    "rewardedEnabled": true,
+    "interstitialEnabled": true,
+    "interstitialAfterLevel": 5,
+    "interstitialEveryLevels": 3,
+    "interstitialCooldownSeconds": 120,
+    "interstitialDailyCap": 8,
+    "units": {
+      "android": { "rewarded": "", "interstitial": "" },
+      "ios": { "rewarded": "", "interstitial": "" }
+    }
+  },
+  "iap": {
+    "enabled": true,
+    "starterPackMinLevel": 10
+  },
+  "events": {
+    "marbleRush": {
+      "enabled": true,
+      "taggedMultiplier": 2
+    },
+    "doubleCoins": {
+      "enabled": true,
+      "weekdays": [6, 7],
+      "dates": [],
+      "excludeDates": []
+    }
+  },
+  "difficulty": {
+    "successRateOffset": 0.0
+  },
+  "features": {
+    "zen": true,
+    "events": true,
+    "achievements": true,
+    "streak": true,
+    "ads": true,
+    "iap": true
+  },
+  "experiments": {
+    "interstitial_cadence": {
+      "enabled": false,
+      "variants": [
+        { "name": "control", "from": 0, "to": 49 },
+        {
+          "name": "relaxed",
+          "from": 50,
+          "to": 99,
+          "overrides": { "ads.interstitialEveryLevels": 4 }
+        }
+      ]
+    }
+  }
+}
