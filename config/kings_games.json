@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "games": [
+    {
+      "id": "streetboss",
+      "name": "Street Boss",
+      "package": "com.kings.streetboss",
+      "pitch": "Run your own Lagos roadside stall",
+      "accent": "#1f8a70",
+      "live": false
+    },
+    {
+      "id": "saltcrown",
+      "name": "Saltcrown",
+      "package": "com.kings.saltcrown",
+      "pitch": "Build a trade kingdom in the Sahel",
+      "accent": "#c9803f",
+      "live": false
+    },
+    {
+      "id": "nightkraal",
+      "name": "Nightkraal",
+      "package": "com.kings.nightkraal",
+      "pitch": "Keep the fires lit, hold the night",
+      "accent": "#e2662b",
+      "live": false
+    },
+    {
+      "id": "ninebloom",
+      "name": "Ninebloom",
+      "package": "com.kings.ninebloom",
+      "pitch": "Calm Sudoku with a daily puzzle",
+      "accent": "#e0a23a",
+      "live": true
+    },
+    {
+      "id": "gumbolo",
+      "name": "Gumbolo",
+      "package": "com.kings.gumbolo",
+      "pitch": "Gumball conveyor sort",
+      "accent": "#b36bff",
+      "live": false
+    },
+    {
+      "id": "plankfall",
+      "name": "Plankfall",
+      "package": "com.kings.plankfall",
+      "pitch": "Unscrew it, watch it fall",
+      "accent": "#b8733a",
+      "live": true
+    },
+    {
+      "id": "slidefix",
+      "name": "SlideFix",
+      "package": "com.kings.slidefix",
+      "pitch": "Picture puzzles and live battles",
+      "accent": "#e0533d",
+      "live": true
+    },
+    {
+      "id": "whirlo",
+      "name": "Whirlo",
+      "package": "com.kings.whirlo",
+      "pitch": "Spin the loop, sort the marbles",
+      "accent": "#00a9c9",
+      "live": true
+    },
+    {
+      "id": "tubelle",
+      "name": "Tubelle",
+      "package": "com.kings.tubelle",
+      "pitch": "Calm ball-sort puzzles",
+      "accent": "#7c5cff",
+      "live": true
+    },
+    {
+      "id": "tenquil",
+      "name": "Tenquil",
+      "package": "com.kings.tenquil",
+      "pitch": "Match pairs that make ten",
+      "accent": "#3d6fd8",
+      "live": true
+    },
+    {
+      "id": "tidybelt",
+      "name": "Tidybelt",
+      "package": "com.kings.tidybelt",
+      "pitch": "Sort the conveyor before it jams",
+      "accent": "#2f9e6b",
+      "live": true
+    },
+    {
+      "id": "dropwell",
+      "name": "Dropwell",
+      "package": "com.kings.dropwell",
+      "pitch": "Drop, merge, beat the daily well",
+      "accent": "#4fc3f7",
+      "live": false
+    },
+    {
+      "id": "grovewake",
+      "name": "Grovewake",
+      "package": "com.kings.grovewake",
+      "pitch": "Fight the rot, wake the grove",
+      "accent": "#4c9a5b",
+      "live": false
+    }
+  ]
+}
