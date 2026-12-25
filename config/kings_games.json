@@ -23,7 +23,7 @@
       "package": "com.kings.nightkraal",
       "pitch": "Keep the fires lit, hold the night",
       "accent": "#e2662b",
-      "live": false
+      "live": true
     },
     {
       "id": "ninebloom",
@@ -90,9 +90,9 @@
       "live": true
     },
     {
-      "id": "dropwell",
-      "name": "Dropwell",
-      "package": "com.kings.dropwell",
+      "id": "tallywell",
+      "name": "Tallywell",
+      "package": "com.kings.tallywell",
       "pitch": "Drop, merge, beat the daily well",
       "accent": "#4fc3f7",
       "live": false
